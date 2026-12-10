@@ -1,0 +1,53 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+@source '../js/**/*.js';
+
+@theme {
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    --color-canvas: #faf8ff;
+    --color-brand: #005c55;
+    --color-brand-hover: #004943;
+    --color-brand-active: #0f766e;
+    --color-brand-soft: #e6f4f1;
+    --color-mint-bg: rgba(108, 248, 187, 0.4);
+    --color-mint-text: #00714d;
+    --color-mint-dot: #006c49;
+    --color-amber-badge: #893a00;
+    --color-ink: #131b2e;
+    --color-ink-muted: #3e4947;
+    --color-ink-subtle: #6e7977;
+    --color-lavender: #eaedff;
+    --color-lavender-soft: #f2f3ff;
+}
+
+@layer base {
+    body {
+        background-color: var(--color-canvas);
+        color: var(--color-ink);
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .font-display {
+        font-family: var(--font-display);
+    }
+}
+
+[x-cloak] {
+    display: none !important;
+}
+
+@media print {
+    .no-print {
+        display: none !important;
+    }
+    body {
+        background: #ffffff !important;
+    }
+}
